@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pablo Hernández | Ingeniería y Sistemas de Datos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #162c46;
+      --navy-main: #1f3b5c;
+      --navy-light: #2d537e;
+      --accent: #3b82f6;
+      --accent-soft: #e0ecff;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #52637a;
+      --border: #dce5f0;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(22, 44, 70, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(22, 44, 70, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: #7ab3ff;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d6e2f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* HERO */
+    header.hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 55%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem 4rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(122, 179, 255, 0.16);
+      border: 1px solid rgba(122, 179, 255, 0.35);
+      color: #cfe4ff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: #cfe0f5;
+      font-weight: 400;
+      margin-bottom: 1.75rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--navy-dark);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-navy {
+      background: var(--navy-main);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-dark);
+    }
+
+    .avatar-card {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #ffffff, #7ab3ff);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #24466b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* SECTIONS */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4.5rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.55rem;
+      color: var(--navy-dark);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-light);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      color: #2c3e50;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quick-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .info-item {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .info-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .info-value a {
+      color: var(--navy-main);
+      text-decoration: none;
+    }
+
+    .info-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* INFOGRAPHIC CV */
+    .cv-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-main);
+      border-radius: 12px;
+      padding: 1.15rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .sub-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid #cbd8e8;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.4rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.92rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--navy-main);
+      border: 3px solid #dbe7f6;
+    }
+
+    .tl-role {
+      font-weight: 700;
+      color: var(--navy-dark);
+      font-size: 1rem;
+    }
+
+    .tl-org {
+      font-size: 0.88rem;
+      color: var(--navy-light);
+      font-weight: 600;
+    }
+
+    .tl-date {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: var(--accent-soft);
+      color: var(--navy-main);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+      margin: 0.25rem 0 0.45rem;
+    }
+
+    .tl-list {
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: #3a4c61;
+    }
+
+    .tl-list li {
+      margin-bottom: 0.2rem;
+    }
+
+    /* SKILL BARS */
+    .skill-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .skill-row {
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 0.28rem;
+    }
+
+    .bar-bg {
+      height: 9px;
+      background: #e5edf7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-main), var(--accent));
+      border-radius: 999px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background: #eef4fb;
+      color: var(--navy-main);
+      border: 1px solid #d4e1f1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    /* VIDEO CV */
+    .video-wrap {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+      background: #0f1e30;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+      aspect-ratio: 16 / 9;
+    }
+
+    .video-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.6rem;
+    }
+
+    /* BLOG */
+    .blog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .blog-hero {
+      background: linear-gradient(120deg, var(--navy-dark), var(--navy-light));
+      color: #fff;
+      padding: 1.75rem 2rem;
+    }
+
+    .blog-meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #b7d3f8;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .blog-hero h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .blog-body {
+      padding: 2rem;
+      color: #2b3c4e;
+    }
+
+    .blog-body h4 {
+      color: var(--navy-dark);
+      font-size: 1.08rem;
+      margin: 1.25rem 0 0.45rem;
+    }
+
+    .blog-body p {
+      margin-bottom: 0.85rem;
+    }
+
+    .blog-body ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .blog-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .blog-callout {
+      background: #f0f6ff;
+      border-left: 4px solid var(--navy-main);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.2rem 0;
+      font-size: 0.94rem;
+      color: var(--navy-dark);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--navy-light);
+    }
+
+    .contact-type {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .contact-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-top: 0.25rem;
+      word-break: break-word;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-dark);
+      color: #c2d2e6;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .hero-inner,
+      .about-grid,
+      .cv-grid,
+      .video-wrap {
+        grid-template-columns: 1fr;
+      }
+      .cv-kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-inner {
+        text-align: center;
+      }
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#inicio" class="brand">PABLO<span>HERNÁNDEZ</span></a>
+      <ul class="nav-links">
+        <li><a href="#acerca">Acerca de</a></li>
+        <li><a href="#cv">CV Infográfico</a></li>
+        <li><a href="#video-cv">Vídeo CV</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">ETSIT · Universidad Politécnica de Madrid</div>
+        <h1>Pablo Hernández</h1>
+        <p class="hero-subtitle">Estudiante de Ingeniería y Sistemas de Datos | Entrenador de fútbol base (U11). Apasionado por las Smart Cities, el análisis de datos y la tecnología aplicada a problemas reales.</p>
+        <div class="hero-actions">
+          <a href="CV.pdf" class="btn btn-primary" download>Descargar CV (PDF)</a>
+          <a href="#video-cv" class="btn btn-secondary">Ver Vídeo CV</a>
+          <a href="https://www.linkedin.com/in/pablo-hernandez-marrodan/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+          <a href="https://github.com/Bloskii" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+        </div>
+      </div>
+      <div class="avatar-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <!-- Si colocas tu foto como foto.jpg en la misma carpeta, descomenta la siguiente línea y borra el div inferior -->
+            <!-- <img src="foto.jpg" alt="Pablo Hernández" /> -->
+            <div style="font-size: 2.6rem; font-weight: 800; letter-spacing: 0.04em;">PH</div>
+            <div style="font-size: 0.78rem; color: #b7d3f8; margin-top: 0.25rem;">Ingeniero de Datos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ACERCA DE -->
+    <section id="acerca">
+      <div class="section-header">
+        <h2>Acerca de mí</h2>
+        <span>Perfil Personal</span>
+      </div>
+      <div class="about-grid">
+        <div class="card about-text">
+          <p>Soy estudiante de tercer curso del <strong>Grado en Ingeniería y Sistemas de Datos en la Universidad Politécnica de Madrid (ETSIT-UPM)</strong>, con un fuerte interés en el desarrollo de <em>Smart Cities</em>, el análisis de datos y la aplicación de la tecnología a problemas reales. A lo largo de la carrera he participado en iniciativas prácticas, incluyendo el desarrollo de un proyecto enfocado en la sostenibilidad, lo que me ha permitido aterrizar conceptos técnicos en soluciones concretas.</p>
+          <p>Compagino mis estudios universitarios con mi labor como <strong>entrenador de fútbol base (U11, 4.º de Primaria)</strong> en el Colegio CEU San Pablo Sanchinarro. Esta experiencia me ha permitido desarrollar competencias clave fuera del aula, como el liderazgo de equipos, la planificación estratégica, la gestión de grupos y la comunicación efectiva bajo presión.</p>
+          <p>Me considero una persona analítica, resolutiva y acostumbrada al trabajo en equipo. Actualmente busco conectar con profesionales del sector tecnológico y explorar oportunidades (prácticas o proyectos) donde aportar mi base en sistemas de datos y mi capacidad de organización.</p>
+        </div>
+        <div class="quick-info">
+          <div class="info-item">
+            <div class="info-label">Formación actual</div>
+            <div class="info-value">3.º Ingeniería y Sistemas de Datos (UPM)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Ubicación</div>
+            <div class="info-value">Madrid, España</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Idiomas</div>
+            <div class="info-value">Español (Nativo) · Inglés B2 (TOEIC)</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Disponibilidad</div>
+            <div class="info-value">Coche propio y disponibilidad para viajar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV INFOGRÁFICO -->
+    <section id="cv">
+      <div class="section-header">
+        <h2>Currículum Infográfico</h2>
+        <span>Trayectoria y Datos</span>
+      </div>
+
+      <div class="cv-kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-num">3.º</div>
+          <div class="kpi-label">Curso en ETSIT-UPM</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">9.0</div>
+          <div class="kpi-label">Media Bachillerato Tecnológico</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">B2</div>
+          <div class="kpi-label">Inglés TOEIC R&amp;L</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-num">3+</div>
+          <div class="kpi-label">Lenguajes (SQL, Python, Java)</div>
+        </div>
+      </div>
+
+      <div class="cv-grid">
+        <div class="card">
+          <div class="sub-title">Experiencia y Formación</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="tl-role">Entrenador de Fútbol U11 (4.º de Primaria)</div>
+              <div class="tl-org">CEU San Pablo Sanchinarro</div>
+              <div class="tl-date">Oct 2026 – Presente</div>
+              <ul class="tl-list">
+                <li>Planificación y desarrollo de sesiones de fútbol para alumnado de 4.º de Primaria.</li>
+                <li>Enseñanza de habilidades técnicas y tácticas adaptadas a su edad.</li>
+                <li>Fomento del compañerismo, la disciplina y la cohesión del grupo.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <div class="tl-role">Responsable Guardarropa en Catering</div>
+              <div class="tl-org">Eneldo</div>
+              <div class="tl-date">Dic 2025 – Ene 2026</div>
+              <ul class="tl-list">
+                <li>Recepción, clasificación, custodia y entrega eficiente de prendas en eventos.</li>
+                <li>Organización del servicio y atención directa al público.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <div class="tl-role">Profesor de Clases Particulares</div>
+              <div class="tl-org">CEU San Pablo Sanchinarro</div>
+              <div class="tl-date">Mar 2025 – Jun 2025</div>
+              <ul class="tl-list">
+                <li>Clases de refuerzo de Física y Matemáticas para 1.º de Bachillerato.</li>
+                <li>Adaptación de las explicaciones a las necesidades de cada alumno.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <div class="tl-role">Grado en Ingeniería y Sistemas de Datos</div>
+              <div class="tl-org">Universidad Politécnica de Madrid (ETSIT-UPM)</div>
+              <div class="tl-date">Sep 2024 – Presente</div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="tl-role">Bachillerato Tecnológico</div>
+              <div class="tl-org">CEU San Pablo Sanchinarro</div>
+              <div class="tl-date">Sep 2022 – Jun 2024 · Nota media: 9.0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-title">Habilidades Técnicas</div>
+          <div class="skill-group">
+            <div class="skill-row">
+              <div class="skill-meta"><span>SQL y Bases de Datos Relacionales</span><span>85%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 85%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Python</span><span>80%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Java</span><span>75%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Excel</span><span>80%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-meta"><span>Git</span><span>75%</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
+            </div>
+          </div>
+
+          <div class="sub-title" style="margin-top: 1.5rem;">Competencias Clave</div>
+          <div class="tag-cloud">
+            <span class="tag">Organización</span>
+            <span class="tag">Liderazgo</span>
+            <span class="tag">Resolución de conflictos</span>
+            <span class="tag">Trabajo en equipo</span>
+            <span class="tag">Disciplina</span>
+            <span class="tag">Puntualidad</span>
+            <span class="tag">Perseverancia</span>
+          </div>
+
+          <div style="margin-top: 1.75rem;">
+            <a href="CV.pdf" class="btn btn-navy" style="width: 100%; justify-content: center;" download>
+              Descargar CV completo en PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÍDEO CV -->
+    <section id="video-cv">
+      <div class="section-header">
+        <h2>Vídeo CV</h2>
+        <span>Presentación</span>
+      </div>
+      <div class="card video-wrap">
+        <div>
+          <video controls preload="metadata">
+            <source src="Video_CV_Pablo_Hernandez.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de vídeo HTML5.
+          </video>
+          <p class="video-note">Archivo vinculado: <code>Video_CV_Pablo_Hernandez.mp4</code> (asegúrate de subirlo en la misma carpeta que este HTML).</p>
+        </div>
+        <div>
+          <h3 style="color: var(--navy-dark); margin-bottom: 0.65rem;">Conóceme en menos de 2 minutos</h3>
+          <p style="color: #3a4c61; margin-bottom: 1rem;">En este breve vídeo resumo mi formación en Ingeniería y Sistemas de Datos en la UPM, mi motivación por las <em>Smart Cities</em> y la sostenibilidad, y cómo mi experiencia como entrenador de fútbol U11 me ha enseñado a liderar, organizar y trabajar en equipo.</p>
+          <a href="Video_CV_Pablo_Hernandez.mp4" class="btn btn-navy" download>Descargar Vídeo CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <div class="section-header">
+        <h2>Blog de Ingeniería de Datos</h2>
+        <span>Publicaciones</span>
+      </div>
+      <article class="blog-card">
+        <div class="blog-hero">
+          <div class="blog-meta">Smart Cities · Análisis de Datos · Sostenibilidad</div>
+          <h3>¿Por qué se disparan los picos de contaminación? Diseñando un enfoque basado en datos</h3>
+        </div>
+        <div class="blog-body">
+          <p>En las grandes ciudades, la calidad del aire no es una constante: varía de forma brusca según la hora del día, la meteorología, la densidad de tráfico y el calendario laboral. Entender <strong>cuándo</strong> y <strong>por qué</strong> se producen esos picos de contaminación es uno de los retos más interesantes dentro de las <em>Smart Cities</em> y la ingeniería de datos.</p>
+
+          <h4>1. El problema: de los datos crudos a la causa raíz</h4>
+          <p>Actualmente estoy desarrollando un proyecto personal centrado en identificar los momentos y factores que desencadenan picos de contaminación urbana. A menudo disponemos de series temporales de sensores ambientales, pero sin un buen trabajo previo de integración y limpieza, los datos por sí solos no explican el fenómeno.</p>
+
+          <h4>2. Arquitectura básica de trabajo</h4>
+          <p>Para abordar un análisis de este tipo de forma rigurosa, el flujo de ingeniería de datos sigue cuatro fases clave:</p>
+          <ul>
+            <li><strong>Ingesta e integración:</strong> recopilación de registros de calidad del aire junto con variables de contexto (temperatura, viento, día de la semana o franjas horarias de tráfico).</li>
+            <li><strong>Limpieza y modelado relacional:</strong> detección de valores nulos o atípicos generados por fallos de sensor y almacenamiento estructurado en bases de datos relacionales usando <strong>SQL</strong>.</li>
+            <li><strong>Exploración y detección de patrones:</strong> análisis con <strong>Python</strong> para comparar distribuciones, correlaciones y comportamientos estacionales antes de cada episodio crítico.</li>
+            <li><strong>Visualización clara:</strong> presentación de resultados mediante indicadores comprensibles que permitan anticipar qué condiciones suelen preceder a un pico.</li>
+          </ul>
+
+          <div class="blog-callout">
+            <strong>Aprendizaje clave:</strong> en un proyecto real de datos, el 80% del valor nace en la calidad de la preparación y en formular las preguntas correctas. No se trata solo de graficar una subida puntual, sino de descubrir el contexto que se repite detrás de ella.
+          </div>
+
+          <h4>3. Próximos pasos</h4>
+          <p>Conforme avance el proyecto en GitHub, iré documentando las decisiones de modelado, las consultas SQL empleadas para agrupar ventanas temporales y los hallazgos principales. Si trabajas en datos o sostenibilidad y te interesa el enfoque, ¡estaré encantado de conectar por LinkedIn!</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="section-header">
+        <h2>Contacto y Redes</h2>
+        <span>Conectemos</span>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:pablohernandezmarrodan@gmail.com" class="contact-card">
+          <div class="contact-type">Correo electrónico</div>
+          <div class="contact-val">pablohernandezmarrodan@gmail.com</div>
+        </a>
+        <a href="tel:+34640751865" class="contact-card">
+          <div class="contact-type">Teléfono</div>
+          <div class="contact-val">640 75 18 65</div>
+        </a>
+        <a href="https://www.linkedin.com/in/pablo-hernandez-marrodan/" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-type">LinkedIn</div>
+          <div class="contact-val">/in/pablo-hernandez-marrodan</div>
+        </a>
+        <a href="https://github.com/Bloskii" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-type">GitHub</div>
+          <div class="contact-val">github.com/Bloskii</div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Pablo Hernández · Grado en Ingeniería y Sistemas de Datos (ETSIT-UPM)</p>
+  </footer>
+
+</body>
+</html>
